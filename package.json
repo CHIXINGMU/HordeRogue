@@ -1,6 +1,11 @@
 {
   "name": "horderogue",
   "private": true,
-  "version": "0.1.0",
-  "type": "module"
+  "version": "1.5.0",
+  "type": "module",
+  "description": "血潮 · 八分钟 · 一夜：纯静态 H5 幸存者类肉鸽，零依赖原生 ES modules，360x720 竖屏，程序化像素美术。",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "check": "node _probe/run_all.mjs"
+  }
 }

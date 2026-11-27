@@ -15,7 +15,16 @@
 
 ```powershell
 node tools\serve.mjs          # 默认 http://127.0.0.1:8123/
+npm start                     # 同上，走 package.json 的 scripts
 ```
+
+**跑测试**（零依赖，纯 Node，不需要浏览器）：
+
+```powershell
+npm run check                 # 12 个源文件语法检查 + 9 组单元测试
+```
+
+浏览器端的端到端脚本（`_probe/*_e2e.mjs`）需要本地有 Chrome，并且服务已经起在 8123 端口；它们会自己拉起无头 Chrome 通过 DevTools 协议点真实 DOM。
 
 想用手机玩（同一 Wi-Fi）：
 
