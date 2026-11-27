@@ -1,0 +1,10 @@
+import { Game } from "../src/game.js";
+const g = new Game();
+g.reset("watch", { upgrades: {} });
+g.onSfx = null;
+console.log("weapons:", g.p.weapons.map(w => w.id + ":" + w.lvl));
+g.p.weapons[0].lvl = 5;
+g.p.passives.sharp = 3;
+g.recompute();
+const offers = g.rollOffers();
+console.log(offers.map(o => `${o.kind}:${o.id}:${o.name}`).join(" | "));

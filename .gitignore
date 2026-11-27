@@ -1,0 +1,20 @@
+# 依赖
+node_modules/
+
+# 探针产物：截图、一次性调试页、临时 Chrome profile
+_probe/*.png
+_probe/*.html
+_probe/pixelfx-out/
+_probe/cdp-*/
+_probe/ui_backup.js
+_probe/ui_test.js
+_probe/ground.js
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# 日志
+*.log

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#08060c">
+<title>HordeRogue · 血潮</title>
+<link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="cv" width="360" height="720"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="hud-top">
+      <span id="char-tag"></span>
+      <span id="tide-tag"></span>
+    </div>
+    <div id="hud-loadout"></div>
+    <button id="dash-btn" aria-label="冲刺">冲刺</button>
+  </div>
+
+  <div id="banner"></div>
+  <div id="toast"></div>
+
+  <div id="screen-title" class="screen">
+    <header>
+      <h1>HORDEROGUE</h1>
+      <p class="sub">血 潮 · 八 分 钟 · 一 夜</p>
+    </header>
+    <div class="panel">
+      <div class="panel-h">选择守夜人</div>
+      <div id="char-list"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-h">结晶强化 <span class="cry">◆ <b id="crystal-count">0</b></span></div>
+      <div id="meta-panel"></div>
+    </div>
+    <button id="btn-start" class="big">踏 入 夜 色</button>
+    <button id="btn-daily" class="ghost">每日挑战 <span id="daily-sub">—</span></button>
+    <button id="btn-diff" class="ghost">难度 · <b>夜行</b></button>
+    <button id="btn-settings" class="ghost">设 置</button>
+    <p id="best-line" class="dim"></p>
+    <p class="hint">WASD / 拖动屏幕移动 · 空格冲刺 · P 暂停 · 自动攻击</p>
+  </div>
+
+  <div id="screen-levelup" class="screen hidden">
+    <div class="lv-head">
+      <h2>升级</h2>
+      <p id="levelup-count"></p>
+    </div>
+    <div id="offers"></div>
+    <div id="levelup-actions" class="lv-actions">
+      <button id="btn-reroll" class="ghost">重掷 <b>×2</b></button>
+      <button id="btn-skip" class="ghost">跳过 · 换血</button>
+    </div>
+    <p class="hint">点击卡牌，或按 1 / 2 / 3 · R 重掷 · S 跳过</p>
+  </div>
+
+  <div id="screen-settings" class="screen hidden">
+    <header>
+      <h2>设 置</h2>
+      <p class="sub">改完立刻生效，自动保存</p>
+    </header>
+    <div class="panel">
+      <div class="panel-h">声音</div>
+      <div id="set-audio"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-h">画面</div>
+      <div id="set-visual"></div>
+    </div>
+    <p class="hint" id="set-note">震屏 / 闪屏只影响表现，不改变判定<br>伤害数字关掉后画面更干净</p>
+    <button id="btn-set-close" class="big">返 回</button>
+  </div>
+
+  <div id="screen-altar" class="screen hidden">
+      <div class="lv-head">
+        <h2 id="altar-title">祭坛</h2>
+        <p id="altar-sub">夜里有人在等你做决定</p>
+      </div>
+      <div id="altar-body" class="altar-body"></div>
+      <div class="altar-btns">
+        <button id="btn-altar-yes" class="big">接受</button>
+        <button id="btn-altar-no" class="ghost">离开</button>
+      </div>
+      <p class="hint" id="altar-hint">Y / N</p>
+    </div>
+
+    <div id="screen-pause" class="screen hidden">
+    <h2>暂停</h2>
+    <div id="pause-stats" class="stats"></div>
+    <div class="btns">
+      <button id="btn-resume">继续</button>
+      <button id="btn-mute">音效：开</button>
+      <button id="btn-pause-settings">设置</button>
+      <button id="btn-restart">重开</button>
+      <button id="btn-quit">回到标题</button>
+    </div>
+  </div>
+
+  <div id="screen-end" class="screen hidden">
+    <h2 id="end-title">你倒在夜里</h2>
+    <p id="end-sub"></p>
+    <div id="end-stats" class="stats"></div>
+    <p id="end-note"></p>
+    <div class="btns">
+      <button id="btn-end-again" class="big">再 进 一 次</button>
+      <button id="btn-end-title">回到标题</button>
+      <button id="btn-nomute">音效：开</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

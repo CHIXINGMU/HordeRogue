@@ -1,0 +1,12 @@
+﻿import { Game } from "../src/game.js";
+import { MAX_LEVEL } from "../src/content.js";
+const g = new Game();
+g.reset("oath", {});
+g.level = MAX_LEVEL;
+g.gems.push({ x: g.p.x, y: g.p.y, xp: 300, mul: 1, t: 0 });
+g.update(1 / 60);
+console.log("banner:", g.banner && g.banner.text, "|", g.banner && g.banner.sub, "| kind:", g.banner && g.banner.kind);
+console.log("boon:", g.boon, "dmgMul:", g.st.dmgMul.toFixed(3), "atk:", g.st.atkSpeed.toFixed(3));
+g.gems.push({ x: g.p.x, y: g.p.y, xp: 300, mul: 1, t: 0 });
+g.update(1 / 60);
+console.log("boon2:", g.boon, "dmgMul:", g.st.dmgMul.toFixed(3));
